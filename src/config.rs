@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-const DEFAULT_CLIENT_ID: &str = "YOUR_DISCORD_CLIENT_ID";
+const DEFAULT_CLIENT_ID: &str = "1587976139144437883";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum PriorityMode {
@@ -245,7 +245,7 @@ impl Config {
 
     pub fn is_valid_client_id(&self) -> bool {
         let id = self.client_id.trim();
-        !id.is_empty() && id != DEFAULT_CLIENT_ID
+        !id.is_empty()
     }
 
     pub fn custom_id_for_exe(&self, exe_name: &str) -> Option<&str> {
@@ -254,7 +254,7 @@ impl Config {
             .iter()
             .find(|(k, _)| k.trim().to_lowercase() == lower)
             .map(|(_, v)| v.trim())
-            .filter(|v| !v.is_empty() && *v != DEFAULT_CLIENT_ID)
+            .filter(|v| !v.is_empty())
     }
 
     pub fn is_app_ignored(ignored_apps: &[String], source_app_id: &str) -> bool {
